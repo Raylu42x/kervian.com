@@ -1,17 +1,23 @@
 const markdownIt = require('markdown-it');
 const md = markdownIt();
 
+// Files with no `date:` front matter all get their file-creation time, which is
+// identical after a fresh clone. Eleventy then breaks ties by file-discovery
+// order, which varies between builds, so cards shuffled on every build.
+// Sort by date, then by path, so the order is the same every time.
+const byDateThenPath = (a, b) => (a.date - b.date) || a.inputPath.localeCompare(b.inputPath);
+
 module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter('markdown', (content) => md.render(content || ''));
 
   // Projects collection
   eleventyConfig.addCollection("projects", function(collectionApi) {
-    return collectionApi.getAll().filter(item => (item.data.tags || []).includes("project"));
+    return collectionApi.getAll().filter(item => (item.data.tags || []).includes("project")).sort(byDateThenPath);
   });
 
   // Tutorials collection
   eleventyConfig.addCollection("tutorials", function(collectionApi) {
-    return collectionApi.getAll().filter(item => (item.data.tags || []).includes("build"));
+    return collectionApi.getAll().filter(item => (item.data.tags || []).includes("build")).sort(byDateThenPath);
   });
 
   // Games collection
@@ -22,7 +28,7 @@ module.exports = function(eleventyConfig) {
                           !item.inputPath.endsWith("index.md") &&
                           item.inputPath.endsWith("index.html");
       return isGameFolder;
-    });
+    }).sort(byDateThenPath);
   });
 
 
