@@ -42,3 +42,7 @@ Your announcement text here (markdown supported)
 ```
 
 Set `active: false` to hide the banner. The banner is always visible on the homepage and dismissible on all other pages.
+
+## License
+
+© 2026 Bennett. This site is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), the same license the page footer declares. See [LICENSE](LICENSE).
